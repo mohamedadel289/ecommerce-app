@@ -1,7 +1,7 @@
 import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:readmore/readmore.dart';
 
 class ProductDescription extends StatelessWidget {
@@ -24,7 +24,7 @@ class ProductDescription extends StatelessWidget {
         ReadMoreText(
           description,
           style: getMediumStyle(
-            color: ColorManager.appBarTitle.withValues(alpha: .6),
+            color: ColorManager.appBarTitle.withOpacity(.6),
           ).copyWith(fontSize: 18.sp),
           trimExpandedText: ' Read Less',
           trimCollapsedText: ' Read More',

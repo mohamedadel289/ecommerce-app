@@ -5,7 +5,7 @@ import 'package:ecommerce/features/home/presentation/widgets/categories_tab.dart
 import 'package:ecommerce/features/home/presentation/widgets/home_tab.dart';
 import 'package:ecommerce/features/profile/presentation/widgets/profile_tab.dart';
 import 'package:ecommerce/features/wishlist/presentation/widgets/wishlist_tab.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen();

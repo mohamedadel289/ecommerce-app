@@ -1,8 +1,8 @@
 import 'package:ecommerce/core/resources/values_manager.dart';
 import 'package:ecommerce/core/widgets/home_screen_app_bar.dart';
 import 'package:ecommerce/features/products/presentation/widgets/product_item.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
 
 class ProductsScreen extends StatefulWidget {
   const ProductsScreen();

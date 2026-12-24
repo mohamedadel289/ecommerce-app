@@ -6,8 +6,8 @@ import 'package:ecommerce/core/resources/styles_manager.dart';
 import 'package:ecommerce/core/resources/values_manager.dart';
 import 'package:ecommerce/core/routes/routes.dart';
 import 'package:ecommerce/core/widgets/product_counter.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
 
 class CartItem extends StatelessWidget {
   const CartItem();
@@ -25,9 +25,7 @@ class CartItem extends StatelessWidget {
         height: isPortrait ? height * 0.14 : width * 0.23,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15.r),
-          border: Border.all(
-            color: ColorManager.primary.withValues(alpha: 0.3),
-          ),
+          border: Border.all(color: ColorManager.primary.withOpacity(0.3)),
         ),
         child: Row(
           children: [
@@ -36,7 +34,7 @@ class CartItem extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(15.r),
                 border: Border.all(
-                  color: ColorManager.primary.withValues(alpha: 0.3),
+                  color: ColorManager.primary.withOpacity(0.3),
                 ),
               ),
               child: CachedNetworkImage(

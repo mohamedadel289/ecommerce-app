@@ -1,8 +1,8 @@
 import 'package:ecommerce/core/resources/color_manager.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
-class Loading_Indicator extends StatelessWidget {
-  const Loading_Indicator();
+class LoadingIndicator extends StatelessWidget {
+  const LoadingIndicator();
 
   @override
   Widget build(BuildContext context) {

@@ -1,6 +1,6 @@
 import 'package:ecommerce/core/widgets/loading_indicator.dart';
+import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:material_ui/material_ui.dart';
 
 class UIUtils {
   static void showLoading(BuildContext context) => showDialog(
@@ -13,7 +13,7 @@ class UIUtils {
           height: MediaQuery.sizeOf(context).height * 0.2,
           child: const Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [Loading_Indicator()],
+            children: [LoadingIndicator()],
           ),
         ),
       ),

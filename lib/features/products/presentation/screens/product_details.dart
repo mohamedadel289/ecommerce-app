@@ -8,8 +8,8 @@ import 'package:ecommerce/features/products/presentation/widgets/product_image.d
 import 'package:ecommerce/features/products/presentation/widgets/product_label.dart';
 import 'package:ecommerce/features/products/presentation/widgets/product_rating.dart';
 import 'package:ecommerce/features/products/presentation/widgets/product_slider.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
 
 class ProductDetails extends StatefulWidget {
   const ProductDetails();
@@ -101,7 +101,7 @@ class _ProductDetailsState extends State<ProductDetails> {
                       Text(
                         'Total price',
                         style: getMediumStyle(
-                          color: ColorManager.primary.withValues(alpha: .6),
+                          color: ColorManager.primary.withOpacity(.6),
                         ).copyWith(fontSize: 18.sp),
                       ),
                       SizedBox(height: 12.h),

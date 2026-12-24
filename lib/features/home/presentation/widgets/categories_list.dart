@@ -1,8 +1,8 @@
 import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/values_manager.dart';
 import 'package:ecommerce/features/home/presentation/widgets/category_text_item.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
 
 class CategoriesList extends StatefulWidget {
   const CategoriesList();
@@ -23,15 +23,15 @@ class _CategoriesListState extends State<CategoriesList> {
           border: BorderDirectional(
             top: BorderSide(
               width: Sizes.s2,
-              color: ColorManager.primary.withValues(alpha: 0.3),
+              color: ColorManager.primary.withOpacity(0.3),
             ),
             start: BorderSide(
               width: Sizes.s2,
-              color: ColorManager.primary.withValues(alpha: 0.3),
+              color: ColorManager.primary.withOpacity(0.3),
             ),
             bottom: BorderSide(
               width: Sizes.s2,
-              color: ColorManager.primary.withValues(alpha: 0.3),
+              color: ColorManager.primary.withOpacity(0.3),
             ),
           ),
           borderRadius: BorderRadiusDirectional.only(

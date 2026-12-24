@@ -3,8 +3,8 @@ import 'package:ecommerce/core/resources/styles_manager.dart';
 import 'package:ecommerce/core/resources/values_manager.dart';
 import 'package:ecommerce/features/cart/presentation/widgets/cart_item.dart';
 import 'package:ecommerce/features/cart/presentation/widgets/total_price_and_checkout_button.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen();

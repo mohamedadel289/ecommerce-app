@@ -3,9 +3,9 @@ import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/font_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
 import 'package:ecommerce/core/resources/values_manager.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:material_ui/material_ui.dart';
 
 class CustomTextField extends StatefulWidget {
   const CustomTextField({
@@ -81,7 +81,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           decoration: BoxDecoration(
             color:
                 widget.backgroundColor ??
-                ColorManager.darkGrey.withValues(alpha: .15),
+                ColorManager.darkGrey.withOpacity(.15),
             borderRadius: BorderRadius.circular(Sizes.s8),
             border: Border.all(
               color: widget.borderBackgroundColor ?? ColorManager.transparent,

@@ -3,8 +3,8 @@ import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
 import 'package:ecommerce/core/routes/routes.dart';
 import 'package:ecommerce/core/widgets/heart_button.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
 
 class ProductItem extends StatelessWidget {
   const ProductItem();
@@ -20,7 +20,7 @@ class ProductItem extends StatelessWidget {
         height: screenSize.height * 0.3,
         decoration: BoxDecoration(
           border: Border.all(
-            color: ColorManager.primary.withValues(alpha: 0.3),
+            color: ColorManager.primary.withOpacity(0.3),
             width: 2,
           ),
           borderRadius: BorderRadius.circular(16.r),
