@@ -1,6 +1,6 @@
 import 'package:ecommerce/core/resources/color_manager.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ColorItem extends StatelessWidget {
   const ColorItem({

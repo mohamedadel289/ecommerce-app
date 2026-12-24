@@ -1,8 +1,8 @@
 import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProductRating extends StatelessWidget {
   final String rating;
@@ -18,7 +18,7 @@ class ProductRating extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             border: Border.all(
-              color: ColorManager.primary.withOpacity(0.3),
+              color: ColorManager.primary.withValues(alpha: 0.3),
               width: 1,
             ),
             borderRadius: BorderRadius.circular(20.r),
