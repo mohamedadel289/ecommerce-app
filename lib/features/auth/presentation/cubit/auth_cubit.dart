@@ -15,7 +15,7 @@ class AuthCubit extends Cubit<AuthState> {
       final user = await _authRepository.register(request);
       emit(RegisterSuccess(user));
     } on AppException catch (e) {
-      emit(RegisterFailure(e.toString()));
+      emit(RegisterFailure(e.message));
     }
   }
 
@@ -25,7 +25,7 @@ class AuthCubit extends Cubit<AuthState> {
       final user = await _authRepository.login(request);
       emit(LoginSuccess(user));
     } on AppException catch (e) {
-      emit(LoginFailure(e.toString()));
+      emit(LoginFailure(e.message));
     }
   }
 }

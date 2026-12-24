@@ -1,13 +1,13 @@
 class Validator {
   static String? validateEmail(String? val) {
     final RegExp emailRegex = RegExp(
-      r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
+      r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+$",
     );
     if (val == null) {
       return 'this field is required';
     } else if (val.trim().isEmpty) {
       return 'this field is required';
-    } else if (emailRegex.hasMatch(val) == false) {
+    } else if (emailRegex.hasMatch(val.trim()) == false) {
       return 'enter valid email';
     } else {
       return null;
