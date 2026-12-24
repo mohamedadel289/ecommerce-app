@@ -1,8 +1,8 @@
 import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/font_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ColorAndSizeCartItem extends StatelessWidget {
   const ColorAndSizeCartItem({
@@ -24,7 +24,7 @@ class ColorAndSizeCartItem extends StatelessWidget {
         Text(
           colorName,
           style: getRegularStyle(
-            color: ColorManager.text.withOpacity(0.5),
+            color: ColorManager.text.withValues(alpha: 0.5),
             fontSize: FontSize.s14,
           ),
         ),
@@ -41,7 +41,7 @@ class ColorAndSizeCartItem extends StatelessWidget {
         Text(
           'Size: $size',
           style: getRegularStyle(
-            color: ColorManager.text.withOpacity(0.5),
+            color: ColorManager.text.withValues(alpha: 0.5),
             fontSize: FontSize.s14,
           ),
         ),

@@ -1,8 +1,8 @@
 import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProductCard extends StatelessWidget {
   final String image;
@@ -36,7 +36,7 @@ class ProductCard extends StatelessWidget {
           color: Colors.white,
           border: Border.all(
             width: 1,
-            color: ColorManager.primary.withOpacity(0.8),
+            color: ColorManager.primary.withValues(alpha: 0.8),
           ),
         ),
         child: Column(
@@ -70,7 +70,7 @@ class ProductCard extends StatelessWidget {
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.2),
+                            color: Colors.black.withValues(alpha: 0.2),
                             spreadRadius: 2,
                             blurRadius: 4,
                             offset: const Offset(0, 2),

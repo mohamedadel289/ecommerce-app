@@ -1,6 +1,6 @@
 import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/font_manager.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 TextStyle _getTextStyle(double fontSize, FontWeight fontWeight, Color color) =>
     TextStyle(

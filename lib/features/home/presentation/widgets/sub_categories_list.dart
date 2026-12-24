@@ -5,8 +5,8 @@ import 'package:ecommerce/core/resources/styles_manager.dart';
 import 'package:ecommerce/core/resources/values_manager.dart';
 import 'package:ecommerce/features/home/presentation/widgets/category_card_item.dart';
 import 'package:ecommerce/features/home/presentation/widgets/sub_category_item.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SubCategoriesList extends StatelessWidget {
   const SubCategoriesList();
