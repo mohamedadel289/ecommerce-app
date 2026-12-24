@@ -44,7 +44,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: Sizes.s40.h),
-                  Center(child: SvgPicture.asset(SvgAssets.route)),
+                  Center(
+                    child: SvgPicture.asset(
+                      SvgAssets.shoporaLogo,
+                      height: 64.h,
+                    ),
+                  ),
                   SizedBox(height: Sizes.s40.h),
                   CustomTextField(
                     backgroundColor: ColorManager.white,

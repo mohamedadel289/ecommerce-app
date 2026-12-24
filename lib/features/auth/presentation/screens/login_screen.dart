@@ -42,10 +42,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: Sizes.s40.h),
-                  Center(child: SvgPicture.asset(SvgAssets.route)),
+                  Center(
+                    child: SvgPicture.asset(
+                      SvgAssets.shoporaLogo,
+                      height: 64.h,
+                    ),
+                  ),
                   SizedBox(height: Sizes.s40.h),
                   Text(
-                    'Welcome Back To Route',
+                    'Welcome Back To Shopora',
                     style: getBoldStyle(
                       color: ColorManager.white,
                     ).copyWith(fontSize: FontSize.s24),

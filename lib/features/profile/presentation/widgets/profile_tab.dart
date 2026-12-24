@@ -33,7 +33,7 @@ class ProfileTabState extends State<ProfileTab> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SvgPicture.asset(
-                SvgAssets.route,
+                SvgAssets.shoporaLogo,
                 height: Sizes.s40.h,
                 colorFilter: const ColorFilter.mode(
                   ColorManager.primary,

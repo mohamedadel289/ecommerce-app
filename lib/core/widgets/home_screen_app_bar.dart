@@ -16,12 +16,15 @@ class HomeScreenAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       surfaceTintColor: Colors.white,
+      centerTitle: false,
       automaticallyImplyLeading: automaticallyImplyLeading ?? false,
       title: SvgPicture.asset(
-        SvgAssets.route,
-        height: 25.h,
-        width: 25.w,
-        colorFilter: const ColorFilter.mode(ColorManager.text, BlendMode.srcIn),
+        SvgAssets.shoporaLogo,
+        height: 28.h,
+        colorFilter: const ColorFilter.mode(
+          ColorManager.primary,
+          BlendMode.srcIn,
+        ),
       ),
       bottom: PreferredSize(
         preferredSize: Size(Sizes.s100.w, Sizes.s60.h),

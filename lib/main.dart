@@ -27,6 +27,7 @@ class ECommerceApp extends StatelessWidget {
         minTextAdapt: true,
         splitScreenMode: true,
         builder: (_, __) => const MaterialApp(
+          title: 'Shopora',
           debugShowCheckedModeBanner: false,
           onGenerateRoute: RouteGenerator.getRoute,
           initialRoute: Routes.login,
