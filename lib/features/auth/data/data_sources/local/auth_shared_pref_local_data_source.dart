@@ -1,30 +1,30 @@
 import 'package:ecommerce/core/constants/constants.dart';
 import 'package:ecommerce/core/errors/exceptions.dart';
 import 'package:ecommerce/features/auth/data/data_sources/local/auth_local_data_source.dart';
-import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-@Singleton(as: AuthLocalDataSource)
 class AuthSharedPrefLocalDataSource implements AuthLocalDataSource {
-  final SharedPreferences _sharedPref;
-
-  const AuthSharedPrefLocalDataSource(this._sharedPref);
-
   @override
   Future<void> saveToken(String token) async {
     try {
-      await _sharedPref.setString(CacheKeys.token, token);
-    } catch (_) {
-      throw const LocalException('Failed to save token');
+      final prefs = await SharedPreferences.getInstance();
+      prefs.setString(CacheKeys.token, token);
+    } catch (e) {
+      throw LocalException('Failed to save token: $e');
     }
   }
 
   @override
   Future<String> getToken() async {
     try {
-      return _sharedPref.getString(CacheKeys.token)!;
-    } catch (_) {
-      throw const LocalException('Failed to get token');
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString(CacheKeys.token);
+      if (token == null) {
+        throw const LocalException('Token not found in local storage.');
+      }
+      return token;
+    } catch (e) {
+      throw LocalException('Failed to retrieve token: $e');
     }
   }
 }
