@@ -6,14 +6,12 @@ import 'package:ecommerce/features/auth/data/models/login_request.dart';
 import 'package:ecommerce/features/auth/data/models/login_response.dart';
 import 'package:ecommerce/features/auth/data/models/register_request.dart';
 import 'package:ecommerce/features/auth/data/models/register_responce.dart';
+import 'package:injectable/injectable.dart';
 
+@LazySingleton(as: AuthRemoteDataSource)
 class AuthAPIRemoteDataSources implements AuthRemoteDataSource {
-  final Dio _dio = Dio(
-    BaseOptions(
-      baseUrl: APIConstants.baseURL,
-      receiveDataWhenStatusError: true,
-    ),
-  );
+  final Dio _dio;
+  const AuthAPIRemoteDataSources(this._dio);
 
   String? _extractErrorMessage(Object exception) {
     if (exception is DioException) {
