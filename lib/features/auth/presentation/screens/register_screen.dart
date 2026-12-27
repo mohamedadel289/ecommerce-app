@@ -118,10 +118,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             if (_formKey.currentState!.validate()) {
                               context.read<AuthCubit>().register(
                                 RegisterRequest(
-                                  name: _nameController.text.trim(),
+                                  displayName: _nameController.text.trim(),
                                   email: _emailController.text.trim(),
-                                  phone: _phoneController.text.trim(),
                                   password: _passwordController.text,
+                                  userMeta: _phoneController.text.trim(),
                                 ),
                               );
                             }

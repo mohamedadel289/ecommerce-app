@@ -5,7 +5,6 @@ import 'package:ecommerce/features/auth/data/data_sources/local/auth_local_data_
 import 'package:ecommerce/features/auth/data/data_sources/remote/auth_remote_data_source.dart';
 import 'package:ecommerce/features/auth/data/models/login_request.dart';
 import 'package:ecommerce/features/auth/data/models/register_request.dart';
-import 'package:ecommerce/features/auth/data/models/user_model.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton
@@ -16,21 +15,24 @@ class AuthRepositry {
     required this.remoteDataSource,
     required this.localDataSource,
   });
-  Future<Either<Failure, UserModel>> register(RegisterRequest request) async {
+  Future<Either<Failure, void>> register(RegisterRequest request) async {
     try {
-      final response = await remoteDataSource.register(request);
-      await localDataSource.saveToken(response.token);
-      return Right(response.user);
+      await remoteDataSource.register(request);
+      final loginResponse = await remoteDataSource.login(
+        LoginRequest(email: request.email, password: request.password),
+      );
+      await localDataSource.saveToken(loginResponse.token);
+      return const Right(null);
     } on AppException catch (exception) {
       return Left(Failure(exception.message));
     }
   }
 
-  Future<Either<Failure, UserModel>> login(LoginRequest request) async {
+  Future<Either<Failure, void>> login(LoginRequest request) async {
     try {
       final response = await remoteDataSource.login(request);
       await localDataSource.saveToken(response.token);
-      return Right(response.user);
+      return const Right(null);
     } on AppException catch (exception) {
       return Left(Failure(exception.message));
     }

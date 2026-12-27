@@ -15,7 +15,7 @@ class AuthCubit extends Cubit<AuthState> {
     final result = await _authRepository.register(request);
     result.fold(
       (failure) => emit(RegisterFailure(failure.message)),
-      (user) => emit(RegisterSuccess(user)),
+      (user) => emit(RegisterSuccess()),
     );
   }
 
@@ -24,7 +24,7 @@ class AuthCubit extends Cubit<AuthState> {
     final result = await _authRepository.login(request);
     result.fold(
       (failure) => emit(LoginFailure(failure.message)),
-      (user) => emit(LoginSuccess(user)),
+      (user) => emit(LoginSuccess()),
     );
   }
 }

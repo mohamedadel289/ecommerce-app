@@ -1,15 +1,10 @@
-import 'package:ecommerce/features/auth/data/models/user_model.dart';
-
 abstract class AuthState {}
 
 class AuthInitial extends AuthState {}
 
 class RegisterLoading extends AuthState {}
 
-class RegisterSuccess extends AuthState {
-  final UserModel user;
-  RegisterSuccess(this.user);
-}
+class RegisterSuccess extends AuthState {}
 
 class RegisterFailure extends AuthState {
   final String error;
@@ -21,10 +16,7 @@ class RegisterFailure extends AuthState {
 
 class LoginLoading extends AuthState {}
 
-class LoginSuccess extends AuthState {
-  final UserModel user;
-  LoginSuccess(this.user);
-}
+class LoginSuccess extends AuthState {}
 
 class LoginFailure extends AuthState {
   final String error;

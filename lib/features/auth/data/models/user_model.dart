@@ -9,9 +9,14 @@ class UserModel {
     required this.role,
   });
 
-  factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
-    name: json['name'] as String,
-    email: json['email'] as String,
-    role: json['role'] as String,
+  factory UserModel.fromJson(
+    Map<String, dynamic> json, {
+    List<dynamic>? roles,
+  }) => UserModel(
+    name: (json['display_name'] ?? json['name'] ?? '').toString(),
+    email: (json['user_email'] ?? json['email'] ?? '').toString(),
+    role: (roles != null && roles.isNotEmpty)
+        ? roles.first.toString()
+        : (json['role'] ?? 'customer').toString(),
   );
 }

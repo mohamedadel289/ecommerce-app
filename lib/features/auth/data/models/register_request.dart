@@ -1,21 +1,26 @@
+import 'dart:convert';
+
 class RegisterRequest {
-  final String name;
+  final String displayName;
   final String email;
   final String password;
-  final String phone;
+  final String userMeta;
 
   const RegisterRequest({
-    required this.name,
+    required this.displayName,
     required this.email,
     required this.password,
-    required this.phone,
+    required this.userMeta,
   });
 
   Map<String, dynamic> toJson() => {
-    'name': name,
+    'display_name': displayName,
+    'first_name': displayName,
     'email': email,
     'password': password,
-    'rePassword': password,
-    'phone': phone,
+    'user_meta': jsonEncode({
+      'billing_phone': userMeta,
+      'first_name': displayName,
+    }),
   };
 }
