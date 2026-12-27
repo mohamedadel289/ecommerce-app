@@ -8,7 +8,7 @@ import 'package:ecommerce/core/utils/ui_utils.dart';
 import 'package:ecommerce/core/utils/validator.dart';
 import 'package:ecommerce/core/widgets/custom_elevated_button.dart';
 import 'package:ecommerce/core/widgets/custom_text_field.dart';
-import 'package:ecommerce/features/auth/data/models/register_request.dart';
+import 'package:ecommerce/features/auth/domain/entities/register_data.dart';
 import 'package:ecommerce/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:ecommerce/features/auth/presentation/cubit/auth_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -117,11 +117,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           onTap: () {
                             if (_formKey.currentState!.validate()) {
                               context.read<AuthCubit>().register(
-                                RegisterRequest(
-                                  displayName: _nameController.text.trim(),
+                                RegisterData(
+                                  name: _nameController.text.trim(),
                                   email: _emailController.text.trim(),
                                   password: _passwordController.text,
-                                  userMeta: _phoneController.text.trim(),
+                                  phone: _phoneController.text.trim(),
                                 ),
                               );
                             }

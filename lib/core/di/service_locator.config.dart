@@ -20,8 +20,14 @@ import 'package:ecommerce/features/auth/data/data_sources/remote/auth_api_remote
     as _i967;
 import 'package:ecommerce/features/auth/data/data_sources/remote/auth_remote_data_source.dart'
     as _i385;
-import 'package:ecommerce/features/auth/data/repositories/auth_repositry.dart'
-    as _i239;
+import 'package:ecommerce/features/auth/data/repositories/auth_repositry_impl.dart'
+    as _i864;
+import 'package:ecommerce/features/auth/domain/repositories/auth_repositry.dart'
+    as _i216;
+import 'package:ecommerce/features/auth/domain/use_cases/login_use_case.dart'
+    as _i503;
+import 'package:ecommerce/features/auth/domain/use_cases/register_use_case.dart'
+    as _i964;
 import 'package:ecommerce/features/auth/presentation/cubit/auth_cubit.dart'
     as _i350;
 import 'package:get_it/get_it.dart' as _i174;
@@ -47,14 +53,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i395.AuthLocalDataSource>(
       () => _i258.AuthSharedPrefLocalDataSource(gh<_i460.SharedPreferences>()),
     );
-    gh.lazySingleton<_i239.AuthRepositry>(
-      () => _i239.AuthRepositry(
+    gh.lazySingleton<_i216.AuthRepositry>(
+      () => _i864.AuthRepositryImpl(
         remoteDataSource: gh<_i385.AuthRemoteDataSource>(),
         localDataSource: gh<_i395.AuthLocalDataSource>(),
       ),
     );
+    gh.lazySingleton<_i503.LoginUseCase>(
+      () => _i503.LoginUseCase(authRepository: gh<_i216.AuthRepositry>()),
+    );
+    gh.lazySingleton<_i964.RegisterUseCase>(
+      () => _i964.RegisterUseCase(authRepository: gh<_i216.AuthRepositry>()),
+    );
     gh.factory<_i350.AuthCubit>(
-      () => _i350.AuthCubit(gh<_i239.AuthRepositry>()),
+      () => _i350.AuthCubit(
+        gh<_i503.LoginUseCase>(),
+        gh<_i964.RegisterUseCase>(),
+      ),
     );
     return this;
   }
