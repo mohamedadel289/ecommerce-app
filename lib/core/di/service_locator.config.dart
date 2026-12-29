@@ -14,8 +14,8 @@ import 'package:dio/dio.dart' as _i361;
 import 'package:ecommerce/core/di/register_module.dart' as _i709;
 import 'package:ecommerce/features/auth/data/data_sources/local/auth_local_data_source.dart'
     as _i395;
-import 'package:ecommerce/features/auth/data/data_sources/local/auth_shared_pref_local_data_source.dart'
-    as _i258;
+import 'package:ecommerce/features/auth/data/data_sources/local/auth_secure_local_data_source.dart'
+    as _i365;
 import 'package:ecommerce/features/auth/data/data_sources/remote/auth_api_remote_data_sources.dart'
     as _i967;
 import 'package:ecommerce/features/auth/data/data_sources/remote/auth_remote_data_source.dart'
@@ -30,6 +30,7 @@ import 'package:ecommerce/features/auth/domain/use_cases/register_use_case.dart'
     as _i964;
 import 'package:ecommerce/features/auth/presentation/cubit/auth_cubit.dart'
     as _i350;
+import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
@@ -47,11 +48,14 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.lazySingleton<_i361.Dio>(() => registerModule.dio);
+    gh.lazySingleton<_i558.FlutterSecureStorage>(
+      () => registerModule.secureStorage,
+    );
     gh.lazySingleton<_i385.AuthRemoteDataSource>(
       () => _i967.AuthAPIRemoteDataSources(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i395.AuthLocalDataSource>(
-      () => _i258.AuthSharedPrefLocalDataSource(gh<_i460.SharedPreferences>()),
+      () => _i365.AuthSecureLocalDataSource(gh<_i558.FlutterSecureStorage>()),
     );
     gh.lazySingleton<_i216.AuthRepositry>(
       () => _i864.AuthRepositryImpl(
