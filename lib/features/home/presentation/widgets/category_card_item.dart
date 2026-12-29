@@ -18,7 +18,7 @@ class CategoryCardItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: Insets.s16.h),
-      height: Sizes.s100.h,
+      height: 115.h,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(Sizes.s12.r),
         child: Stack(
@@ -51,14 +51,16 @@ class CategoryCardItem extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
-                          Text(
-                            category.name,
-                            style: getBoldStyle(
-                              color: ColorManager.text,
-                              fontSize: FontSize.s16,
+                          Flexible(
+                            child: Text(
+                              category.name,
+                              style: getBoldStyle(
+                                color: ColorManager.text,
+                                fontSize: FontSize.s16,
+                              ),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
                           ),
                           SizedBox(
                             width: 110.w,

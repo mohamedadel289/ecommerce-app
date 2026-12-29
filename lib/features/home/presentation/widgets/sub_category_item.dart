@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/color_manager.dart';
@@ -51,9 +52,11 @@ class SubCategoryItem extends StatelessWidget {
           ),
           SizedBox(height: 4.h),
           Expanded(
-            child: Text(
+            child: AutoSizeText(
               category.name,
               maxLines: 2,
+              minFontSize: 9,
+              wrapWords: false,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
               style: getRegularStyle(color: ColorManager.primary),
