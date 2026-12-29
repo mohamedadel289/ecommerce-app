@@ -19,8 +19,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int currentIndex = 0;
-  List<Widget> tabs = [
-    const HomeTab(),
+  late List<Widget> tabs = [
+    HomeTab(onViewAllCategoriesClicked: () => changeSelectedIndex(1)),
     const CategoriesTab(),
     const WishlistTab(),
     const ProfileTab(),

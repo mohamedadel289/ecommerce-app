@@ -1,4 +1,3 @@
-import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/font_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
@@ -38,14 +37,11 @@ class SubCategoriesList extends StatelessWidget {
           SliverGrid(
             delegate: SliverChildBuilderDelegate(
               childCount: subCategories.length,
-              (_, index) => SubCategoryItem(
-                subCategories[index].name,
-                subCategories[index].image ?? ImageAssets.subcategoryCardImage,
-              ),
+              (_, index) => SubCategoryItem(category: subCategories[index]),
             ),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 3,
-              childAspectRatio: 0.75,
+              childAspectRatio: 0.65,
               mainAxisSpacing: Sizes.s8.h,
               crossAxisSpacing: Sizes.s8.w,
             ),

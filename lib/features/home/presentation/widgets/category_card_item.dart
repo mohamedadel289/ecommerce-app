@@ -28,9 +28,9 @@ class CategoryCardItem extends StatelessWidget {
                     imageUrl: category.image!,
                     fit: BoxFit.cover,
                     width: double.infinity,
-                    errorWidget: (context, url, error) => const Icon(
-                      Icons.image_not_supported_outlined,
-                      color: ColorManager.primary,
+                    errorWidget: (context, url, error) => Image.asset(
+                      ImageAssets.categoryCardImage,
+                      fit: BoxFit.cover,
                     ),
                   )
                 : Image.asset(

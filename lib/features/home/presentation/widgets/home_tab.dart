@@ -13,7 +13,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeTab extends StatefulWidget {
-  const HomeTab();
+  final VoidCallback? onViewAllCategoriesClicked;
+  const HomeTab({this.onViewAllCategoriesClicked});
 
   @override
   State<HomeTab> createState() => _HomeTabState();
@@ -48,7 +49,7 @@ class _HomeTabState extends State<HomeTab> {
             children: [
               CustomSectionBar(
                 sectionName: 'Categories',
-                onViewAllClicked: () {},
+                onViewAllClicked: widget.onViewAllCategoriesClicked ?? () {},
               ),
               SizedBox(
                 height: 280.h,
@@ -59,14 +60,17 @@ class _HomeTabState extends State<HomeTab> {
                     } else if (state is GetCategoriesFailure) {
                       return const Center(child: ErrorIndicator());
                     } else if (state is GetCategoriesSuccess) {
+                      final mainCategories = state.categories
+                          .where((category) => category.parent == 0)
+                          .toList();
                       return GridView.builder(
                         gridDelegate:
                             const SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 2,
                             ),
                         itemBuilder: (_, index) =>
-                            CategoryItem(category: state.categories[index]),
-                        itemCount: state.categories.length,
+                            CategoryItem(category: mainCategories[index]),
+                        itemCount: mainCategories.length,
                         scrollDirection: Axis.horizontal,
                       );
                     } else {

@@ -1,21 +1,25 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
 import 'package:ecommerce/core/resources/values_manager.dart';
 import 'package:ecommerce/core/routes/routes.dart';
+import 'package:ecommerce/features/home/domain/entities/category.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SubCategoryItem extends StatelessWidget {
-  final String title;
-  final String image;
+  final Category category;
 
-  const SubCategoryItem(this.title, this.image);
+  const SubCategoryItem({super.key, required this.category});
 
   @override
   Widget build(BuildContext context) {
+    final image = category.image ?? ImageAssets.subcategoryCardImage;
     return InkWell(
-      onTap: () => Navigator.of(context).pushNamed(Routes.products),
+      onTap: () => Navigator.of(
+        context,
+      ).pushNamed(Routes.products, arguments: category.id),
       overlayColor: WidgetStateProperty.all(Colors.transparent),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -33,12 +37,28 @@ class SubCategoryItem extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(Sizes.s10.r),
                 child: image.startsWith('http')
-                    ? CachedNetworkImage(imageUrl: image, fit: BoxFit.cover)
+                    ? CachedNetworkImage(
+                        imageUrl: image,
+                        fit: BoxFit.cover,
+                        errorWidget: (context, url, error) => Image.asset(
+                          ImageAssets.subcategoryCardImage,
+                          fit: BoxFit.cover,
+                        ),
+                      )
                     : Image.asset(image, fit: BoxFit.cover),
               ),
             ),
           ),
-          Text(title, style: getRegularStyle(color: ColorManager.primary)),
+          SizedBox(height: 4.h),
+          Expanded(
+            child: Text(
+              category.name,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: getRegularStyle(color: ColorManager.primary),
+            ),
+          ),
         ],
       ),
     );
