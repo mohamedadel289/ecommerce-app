@@ -1,18 +1,19 @@
 import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/values_manager.dart';
+import 'package:ecommerce/features/home/domain/entities/category.dart';
 import 'package:ecommerce/features/home/presentation/widgets/category_text_item.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
-class CategoriesList extends StatefulWidget {
-  const CategoriesList();
-
-  @override
-  State<CategoriesList> createState() => _CategoriesListState();
-}
-
-class _CategoriesListState extends State<CategoriesList> {
-  int _selectedIndex = 0;
+class CategoriesList extends StatelessWidget {
+  const CategoriesList({
+    required this.categories,
+    required this.onItemClick,
+    required this.selectedIndex,
+  });
+  final int selectedIndex;
+  final List<Category> categories;
+  final void Function(int) onItemClick;
 
   @override
   Widget build(BuildContext context) {
@@ -45,11 +46,11 @@ class _CategoriesListState extends State<CategoriesList> {
             bottomStart: Radius.circular(Sizes.s12.r),
           ),
           child: ListView.builder(
-            itemCount: 20,
+            itemCount: categories.length,
             itemBuilder: (_, index) => CategoryTextItem(
               index,
-              'Laptops',
-              _selectedIndex == index,
+              categories[index].name,
+              selectedIndex == index,
               onItemClick,
             ),
           ),
@@ -57,6 +58,4 @@ class _CategoriesListState extends State<CategoriesList> {
       ),
     );
   }
-
-  void onItemClick(int index) => setState(() => _selectedIndex = index);
 }

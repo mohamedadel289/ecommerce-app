@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
 import 'package:ecommerce/core/resources/values_manager.dart';
@@ -31,7 +32,9 @@ class SubCategoryItem extends StatelessWidget {
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(Sizes.s10.r),
-                child: Image.asset(image, fit: BoxFit.cover),
+                child: image.startsWith('http')
+                    ? CachedNetworkImage(imageUrl: image, fit: BoxFit.cover)
+                    : Image.asset(image, fit: BoxFit.cover),
               ),
             ),
           ),

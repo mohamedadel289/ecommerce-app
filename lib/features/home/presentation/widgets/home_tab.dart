@@ -1,9 +1,14 @@
 import 'dart:async';
 
 import 'package:ecommerce/core/resources/assets_manager.dart';
+import 'package:ecommerce/core/widgets/error_indicator.dart';
+import 'package:ecommerce/core/widgets/loading_indicator.dart';
+import 'package:ecommerce/features/home/presentation/cubit/home_cubit.dart';
+import 'package:ecommerce/features/home/presentation/cubit/home_state.dart';
 import 'package:ecommerce/features/home/presentation/widgets/announcements_section.dart';
 import 'package:ecommerce/features/home/presentation/widgets/category_item.dart';
 import 'package:ecommerce/features/home/presentation/widgets/custom_section_bar.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -46,14 +51,28 @@ class _HomeTabState extends State<HomeTab> {
                 onViewAllClicked: () {},
               ),
               SizedBox(
-                height: 270.h,
-                child: GridView.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                  ),
-                  itemBuilder: (_, index) => const CategoryItem(),
-                  itemCount: 8,
-                  scrollDirection: Axis.horizontal,
+                height: 280.h,
+                child: BlocBuilder<HomeCubit, Homestate>(
+                  builder: (context, state) {
+                    if (state is HomeLoading) {
+                      return const Center(child: LoadingIndicatorp());
+                    } else if (state is GetCategoriesFailure) {
+                      return const Center(child: ErrorIndicator());
+                    } else if (state is GetCategoriesSuccess) {
+                      return GridView.builder(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                            ),
+                        itemBuilder: (_, index) =>
+                            CategoryItem(category: state.categories[index]),
+                        itemCount: state.categories.length,
+                        scrollDirection: Axis.horizontal,
+                      );
+                    } else {
+                      return const SizedBox();
+                    }
+                  },
                 ),
               ),
               SizedBox(height: 12.h),

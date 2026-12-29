@@ -1,15 +1,18 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/font_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
 import 'package:ecommerce/core/resources/values_manager.dart';
+import 'package:ecommerce/core/routes/routes.dart';
+import 'package:ecommerce/features/home/domain/entities/category.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CategoryCardItem extends StatelessWidget {
-  final String title;
-  final String image;
+  final Category category;
 
-  const CategoryCardItem(this.title, this.image);
+  const CategoryCardItem({required this.category});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +23,21 @@ class CategoryCardItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(Sizes.s12.r),
         child: Stack(
           children: [
-            Image.asset(image, fit: BoxFit.cover, width: double.infinity),
+            (category.image != null && category.image!.isNotEmpty)
+                ? CachedNetworkImage(
+                    imageUrl: category.image!,
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                    errorWidget: (context, url, error) => const Icon(
+                      Icons.image_not_supported_outlined,
+                      color: ColorManager.primary,
+                    ),
+                  )
+                : Image.asset(
+                    ImageAssets.categoryCardImage,
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                  ),
             Positioned.fill(
               child: Padding(
                 padding: EdgeInsets.symmetric(
@@ -35,7 +52,7 @@ class CategoryCardItem extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           Text(
-                            title,
+                            category.name,
                             style: getBoldStyle(
                               color: ColorManager.text,
                               fontSize: FontSize.s16,
@@ -47,7 +64,12 @@ class CategoryCardItem extends StatelessWidget {
                             width: 110.w,
                             height: 35.h,
                             child: ElevatedButton(
-                              onPressed: () {},
+                              onPressed: () {
+                                Navigator.of(context).pushNamed(
+                                  Routes.products,
+                                  arguments: category.id,
+                                );
+                              },
                               style: ElevatedButton.styleFrom(
                                 fixedSize: Size(120.w, 30.h),
                                 padding: EdgeInsets.symmetric(

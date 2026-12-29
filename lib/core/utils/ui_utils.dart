@@ -13,7 +13,7 @@ class UIUtils {
           height: MediaQuery.sizeOf(context).height * 0.2,
           child: const Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [LoadingIndicator()],
+            children: [LoadingIndicatorp()],
           ),
         ),
       ),
