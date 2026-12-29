@@ -52,7 +52,7 @@ class _HomeTabState extends State<HomeTab> {
                 onViewAllClicked: widget.onViewAllCategoriesClicked ?? () {},
               ),
               SizedBox(
-                height: 280.h,
+                height: 300.h,
                 child: BlocBuilder<HomeCubit, Homestate>(
                   builder: (context, state) {
                     if (state is HomeLoading) {
@@ -60,17 +60,14 @@ class _HomeTabState extends State<HomeTab> {
                     } else if (state is GetCategoriesFailure) {
                       return const Center(child: ErrorIndicator());
                     } else if (state is GetCategoriesSuccess) {
-                      final mainCategories = state.categories
-                          .where((category) => category.parent == 0)
-                          .toList();
                       return GridView.builder(
                         gridDelegate:
                             const SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 2,
                             ),
                         itemBuilder: (_, index) =>
-                            CategoryItem(category: mainCategories[index]),
-                        itemCount: mainCategories.length,
+                            CategoryItem(category: state.categories[index]),
+                        itemCount: state.categories.length,
                         scrollDirection: Axis.horizontal,
                       );
                     } else {

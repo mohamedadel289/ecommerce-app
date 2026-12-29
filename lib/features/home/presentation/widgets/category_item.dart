@@ -40,14 +40,16 @@ class CategoryItem extends StatelessWidget {
             ),
           ),
           SizedBox(height: 8.h),
-          Text(
-            category.name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: getRegularStyle(
-              color: ColorManager.darkBlue,
-              fontSize: 14.sp,
+          Flexible(
+            child: Text(
+              category.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: getRegularStyle(
+                color: ColorManager.darkBlue,
+                fontSize: 14.sp,
+              ),
             ),
           ),
         ],
