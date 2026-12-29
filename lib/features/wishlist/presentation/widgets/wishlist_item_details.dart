@@ -4,8 +4,6 @@ import 'package:ecommerce/core/resources/font_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
 import 'package:ecommerce/core/resources/values_manager.dart';
 import 'package:ecommerce/features/wishlist/presentation/widgets/custom_auto_size_text.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -67,11 +65,15 @@ class WishlistItemDetails extends StatelessWidget {
                           data: 'EGP ${product['salePrice']}',
                           textStyle:
                               getMediumStyle(
-                                color: ColorManager.appBarTitle.withOpacity(.6),
+                                color: ColorManager.appBarTitle.withValues(
+                                  alpha: .6,
+                                ),
                               ).copyWith(
                                 letterSpacing: 0.17,
                                 decoration: TextDecoration.lineThrough,
-                                color: ColorManager.appBarTitle.withOpacity(.6),
+                                color: ColorManager.appBarTitle.withValues(
+                                  alpha: .6,
+                                ),
                                 fontSize: FontSize.s10,
                               ),
                         ),
