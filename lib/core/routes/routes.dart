@@ -1,6 +1,5 @@
-import 'package:ecommerce/core/constants/constants.dart';
 import 'package:ecommerce/core/di/service_locator.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:ecommerce/features/auth/data/data_sources/local/auth_local_data_source.dart';
 
 class Routes {
   static const String register = '/register';
@@ -11,10 +10,12 @@ class Routes {
   static const String productDetails = '/product-details';
   static const String wishlist = '/wishlist';
 
-  static String get initialRoute {
-    final token = serviceLocator<SharedPreferences>().getString(
-      CacheKeys.token,
-    );
-    return (token != null && token.isNotEmpty) ? home : login;
+  static Future<String> getInitialRoute() async {
+    try {
+      final token = await serviceLocator<AuthLocalDataSource>().getToken();
+      return token.isNotEmpty ? home : login;
+    } catch (_) {
+      return login;
+    }
   }
 }

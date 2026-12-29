@@ -11,13 +11,16 @@ import 'package:material_ui/material_ui.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await ScreenUtil.ensureScreenSize();
   Bloc.observer = AppBlocObserver();
   await configureDependencies();
-  runApp(const ECommerceApp());
+  final initialRoute = await Routes.getInitialRoute();
+  runApp(ECommerceApp(initialRoute: initialRoute));
 }
 
 class ECommerceApp extends StatelessWidget {
-  const ECommerceApp();
+  final String initialRoute;
+  const ECommerceApp({required this.initialRoute});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +34,7 @@ class ECommerceApp extends StatelessWidget {
           title: 'Shopora',
           debugShowCheckedModeBanner: false,
           onGenerateRoute: RouteGenerator.getRoute,
-          initialRoute: Routes.initialRoute,
+          initialRoute: initialRoute,
         ),
       ),
     );

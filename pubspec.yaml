@@ -28,6 +28,7 @@ dependencies:
   injectable: ^3.0.0
 
   material_ui: any
+  flutter_secure_storage: ^11.2.0
 dev_dependencies:
   flutter_lints: ^4.0.0
   build_runner: 2.16.2+1
