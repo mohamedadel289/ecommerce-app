@@ -3,18 +3,22 @@ import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
 import 'package:ecommerce/core/routes/routes.dart';
 import 'package:ecommerce/core/widgets/heart_button.dart';
+import 'package:ecommerce/features/products/domain/entities/product.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProductItem extends StatelessWidget {
-  const ProductItem();
+  final Product product;
+  const ProductItem({required this.product});
 
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.sizeOf(context);
 
     return InkWell(
-      onTap: () => Navigator.of(context).pushNamed(Routes.productDetails),
+      onTap: () => Navigator.of(
+        context,
+      ).pushNamed(Routes.productDetails, arguments: product),
       child: Container(
         width: screenSize.width * 0.4,
         height: screenSize.height * 0.3,
@@ -37,12 +41,21 @@ class ProductItem extends StatelessWidget {
                     borderRadius: BorderRadius.vertical(
                       top: Radius.circular(14.r),
                     ),
-                    child: CachedNetworkImage(
-                      imageUrl:
-                          'https://pl.kicksmaniac.com/zdjecia/2022/08/23/508/43/NIKE_AIR_JORDAN_1_RETRO_HIGH_GS_RARE_AIR_MAX_ORANGE-mini.jpg',
-                      width: screenSize.width,
-                      fit: BoxFit.cover,
-                    ),
+                    child: product.images.isNotEmpty
+                        ? CachedNetworkImage(
+                            imageUrl: product.images.first,
+                            width: screenSize.width,
+                            height: double.infinity,
+                            fit: BoxFit.cover,
+                            errorWidget: (context, url, error) => const Icon(
+                              Icons.image_not_supported_outlined,
+                              color: ColorManager.primary,
+                            ),
+                          )
+                        : const Icon(
+                            Icons.image_outlined,
+                            color: ColorManager.primary,
+                          ),
                   ),
                   PositionedDirectional(
                     top: screenSize.height * 0.01,
@@ -55,80 +68,84 @@ class ProductItem extends StatelessWidget {
             Expanded(
               flex: 5,
               child: Padding(
-                padding: const EdgeInsets.all(4),
+                padding: const EdgeInsets.all(6),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _truncateTitle(
-                        'Nike Air Jordon Nike shoes flexible for wo..',
-                      ),
+                      product.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: getMediumStyle(
                         color: ColorManager.text,
                         fontSize: 14.sp,
                       ),
                     ),
                     SizedBox(height: screenSize.height * 0.002),
-                    Text(
-                      _truncateDescription(
-                        'Nike is a multinational corporation that designs, develops, and sells athletic footwear ,apparel, and accessories.',
-                      ),
-                      style: getRegularStyle(
-                        color: ColorManager.text,
-                        fontSize: 14.sp,
+                    Flexible(
+                      child: Text(
+                        product.description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: getRegularStyle(
+                          color: ColorManager.text,
+                          fontSize: 13.sp,
+                        ),
                       ),
                     ),
-                    SizedBox(height: screenSize.height * 0.01),
-                    SizedBox(
-                      width: screenSize.width * 0.3,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'EGP 399',
+                    const Spacer(),
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            '${product.currencyCode} ${product.price.toStringAsFixed(0)}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: getRegularStyle(
                               color: ColorManager.text,
                               fontSize: 14.sp,
                             ),
                           ),
-                          Text('499', style: getTextWithLine()),
+                        ),
+                        if (product.onSale &&
+                            product.regularPrice > product.price) ...[
+                          SizedBox(width: 8.w),
+                          Text(
+                            product.regularPrice.toStringAsFixed(0),
+                            style: getTextWithLine(),
+                          ),
                         ],
-                      ),
+                      ],
                     ),
+                    SizedBox(height: 4.h),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        SizedBox(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'Review (4.8)',
-                                style: getRegularStyle(
-                                  color: ColorManager.text,
-                                  fontSize: 12.sp,
-                                ),
-                              ),
-                              const Icon(
-                                Icons.star_rate_rounded,
-                                color: ColorManager.starRate,
-                              ),
-                            ],
+                        Text(
+                          'Review (${product.averageRating})',
+                          style: getRegularStyle(
+                            color: ColorManager.text,
+                            fontSize: 12.sp,
                           ),
                         ),
+                        Icon(
+                          Icons.star_rate_rounded,
+                          color: ColorManager.starRate,
+                          size: 18.sp,
+                        ),
                         const Spacer(),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(100),
-                          child: InkWell(
-                            onTap: () {},
-                            child: Container(
-                              height: screenSize.height * 0.025,
-                              width: screenSize.width * 0.08,
-                              decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: ColorManager.primary,
-                              ),
-                              child: const Icon(Icons.add, color: Colors.white),
+                        InkWell(
+                          onTap: () {},
+                          child: Container(
+                            height: 28.h,
+                            width: 28.w,
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: ColorManager.primary,
+                            ),
+                            child: Icon(
+                              Icons.add,
+                              color: Colors.white,
+                              size: 18.sp,
                             ),
                           ),
                         ),
@@ -142,23 +159,5 @@ class ProductItem extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String _truncateTitle(String title) {
-    final List<String> words = title.split(' ');
-    if (words.length <= 2) {
-      return title;
-    } else {
-      return '${words.sublist(0, 2).join(' ')}..';
-    }
-  }
-
-  String _truncateDescription(String description) {
-    final List<String> words = description.split(RegExp(r'[\s-]+'));
-    if (words.length <= 4) {
-      return description;
-    } else {
-      return '${words.sublist(0, 4).join(' ')}..';
-    }
   }
 }

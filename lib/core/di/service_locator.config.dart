@@ -42,6 +42,18 @@ import 'package:ecommerce/features/home/domain/use_cases/get_categories_use_case
     as _i32;
 import 'package:ecommerce/features/home/presentation/cubit/home_cubit.dart'
     as _i669;
+import 'package:ecommerce/features/products/data/data_sources/product_api_remote_data_source.dart'
+    as _i107;
+import 'package:ecommerce/features/products/data/data_sources/product_remote_data_source.dart'
+    as _i266;
+import 'package:ecommerce/features/products/data/repositories/products_repository_imp.dart'
+    as _i573;
+import 'package:ecommerce/features/products/domain/repositories/products_repository.dart'
+    as _i994;
+import 'package:ecommerce/features/products/domain/use_cases/get_products_use_case.dart'
+    as _i195;
+import 'package:ecommerce/features/products/presentation/cubit/product_cubit.dart'
+    as _i320;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
@@ -66,6 +78,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i329.HomeRemoteDataSource>(
       () => _i24.HomeApiRemoteDataSource(dio: gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i266.ProductRemoteDataSource>(
+      () => _i107.ProductApiRemoteDataSource(dio: gh<_i361.Dio>()),
+    );
     gh.lazySingleton<_i385.AuthRemoteDataSource>(
       () => _i967.AuthAPIRemoteDataSources(gh<_i361.Dio>()),
     );
@@ -77,11 +92,23 @@ extension GetItInjectableX on _i174.GetIt {
         remoteDataSource: gh<_i329.HomeRemoteDataSource>(),
       ),
     );
+    gh.lazySingleton<_i994.ProductsRepository>(
+      () => _i573.ProductsRepositoryImp(
+        remoteDataSource: gh<_i266.ProductRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i216.AuthRepositry>(
       () => _i864.AuthRepositryImpl(
         remoteDataSource: gh<_i385.AuthRemoteDataSource>(),
         localDataSource: gh<_i395.AuthLocalDataSource>(),
       ),
+    );
+    gh.lazySingleton<_i195.GetProductsUseCase>(
+      () =>
+          _i195.GetProductsUseCase(repository: gh<_i994.ProductsRepository>()),
+    );
+    gh.factory<_i320.ProductCubit>(
+      () => _i320.ProductCubit(gh<_i195.GetProductsUseCase>()),
     );
     gh.lazySingleton<_i32.GetCategoriesUseCase>(
       () => _i32.GetCategoriesUseCase(repository: gh<_i572.Homerepository>()),

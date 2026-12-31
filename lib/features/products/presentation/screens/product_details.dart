@@ -1,8 +1,10 @@
 import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
+import 'package:ecommerce/core/routes/routes.dart';
 import 'package:ecommerce/core/widgets/custom_elevated_button.dart';
 import 'package:ecommerce/core/widgets/product_counter.dart';
+import 'package:ecommerce/features/products/domain/entities/product.dart';
 import 'package:ecommerce/features/products/presentation/widgets/product_description.dart';
 import 'package:ecommerce/features/products/presentation/widgets/product_image.dart';
 import 'package:ecommerce/features/products/presentation/widgets/product_label.dart';
@@ -23,6 +25,9 @@ class _ProductDetailsState extends State<ProductDetails> {
 
   @override
   Widget build(BuildContext context) {
+    final product = ModalRoute.of(context)?.settings.arguments as Product?;
+    final totalPrice = (product?.price ?? 0) * _quantity;
+
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -41,7 +46,7 @@ class _ProductDetailsState extends State<ProductDetails> {
             ),
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: () => Navigator.of(context).pushNamed(Routes.cart),
             icon: const Icon(
               Icons.shopping_cart_outlined,
               color: ColorManager.primary,
@@ -59,40 +64,44 @@ class _ProductDetailsState extends State<ProductDetails> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ProductSlider(
-                items: [
-                  'https://pl.kicksmaniac.com/zdjecia/2022/08/23/508/43/NIKE_AIR_JORDAN_1_RETRO_HIGH_GS_RARE_AIR_MAX_ORANGE-mini.jpg',
-                  'https://pl.kicksmaniac.com/zdjecia/2022/08/23/508/43/NIKE_AIR_JORDAN_1_RETRO_HIGH_GS_RARE_AIR_MAX_ORANGE-mini.jpg',
-                ].map((imageURL) => ProductImage(imageUrl: imageURL)).toList(),
-                initialIndex: 0,
-              ),
+              if (product!.images.isNotEmpty)
+                ProductSlider(
+                  items: product.images
+                      .map((image) => ProductImage(imageUrl: image))
+                      .toList(),
+                  initialIndex: 0,
+                ),
               SizedBox(height: 24.h),
-              const ProductLabel(
-                name: 'Nike Air Jordon Nike shoes flexible for wo..',
-                price: 'EGP 399',
+              ProductLabel(
+                name: product.name,
+                price:
+                    '${product.currencyCode} ${product.price.toStringAsFixed(0)}',
               ),
               SizedBox(height: 16.h),
               Row(
                 children: [
-                  const Expanded(
-                    child: ProductRating(buyers: '1324', rating: '4.8 (853)'),
+                  Expanded(
+                    child: ProductRating(
+                      buyers: '${product.reviewCount}',
+                      rating:
+                          '${product.averageRating} (${product.reviewCount})',
+                    ),
                   ),
                   ProductCounter(
                     initialValue: _quantity,
                     onIncrement: (value) {
                       _quantity = value;
+                      setState(() {});
                     },
                     onDecrement: (value) {
                       _quantity = value;
+                      setState(() {});
                     },
                   ),
                 ],
               ),
               SizedBox(height: 16.h),
-              const ProductDescription(
-                description:
-                    'Nike is a multinational corporation that designs, develops, and sells athletic footwear ,apparel, and accessories.',
-              ),
+              ProductDescription(description: product.description),
               SizedBox(height: 48.h),
               Row(
                 children: [
@@ -106,7 +115,7 @@ class _ProductDetailsState extends State<ProductDetails> {
                       ),
                       SizedBox(height: 12.h),
                       Text(
-                        'EGP 399',
+                        '${product.currencyCode} ${totalPrice.toStringAsFixed(0)}',
                         style: getMediumStyle(
                           color: ColorManager.appBarTitle,
                         ).copyWith(fontSize: 18.sp),
