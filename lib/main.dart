@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ecommerce/core/app_bloc_observer.dart';
 import 'package:ecommerce/core/di/service_locator.dart';
+import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/routes/route_generator.dart';
 import 'package:ecommerce/core/routes/routes.dart';
 import 'package:ecommerce/features/auth/presentation/cubit/auth_cubit.dart';
@@ -14,13 +15,11 @@ Future<void> main() async {
   await ScreenUtil.ensureScreenSize();
   Bloc.observer = AppBlocObserver();
   await configureDependencies();
-  final initialRoute = await Routes.getInitialRoute();
-  runApp(ECommerceApp(initialRoute: initialRoute));
+  runApp(const ECommerceApp());
 }
 
 class ECommerceApp extends StatelessWidget {
-  final String initialRoute;
-  const ECommerceApp({required this.initialRoute});
+  const ECommerceApp();
 
   @override
   Widget build(BuildContext context) {
@@ -31,10 +30,18 @@ class ECommerceApp extends StatelessWidget {
         minTextAdapt: true,
         splitScreenMode: true,
         builder: (_, __) => MaterialApp(
-          title: 'Shopora',
+          title: 'AVENA',
           debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+            scaffoldBackgroundColor: ColorManager.scaffoldBg,
+            appBarTheme: const AppBarTheme(
+              backgroundColor: ColorManager.scaffoldBg,
+              surfaceTintColor: Colors.transparent,
+              elevation: 0,
+            ),
+          ),
           onGenerateRoute: RouteGenerator.getRoute,
-          initialRoute: initialRoute,
+          initialRoute: Routes.splash,
         ),
       ),
     );

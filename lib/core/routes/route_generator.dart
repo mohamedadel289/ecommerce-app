@@ -5,11 +5,14 @@ import 'package:ecommerce/features/cart/presentation/screens/cart_screen.dart';
 import 'package:ecommerce/features/home/presentation/screens/home_screen.dart';
 import 'package:ecommerce/features/products/presentation/screens/product_details.dart';
 import 'package:ecommerce/features/products/presentation/screens/products_screen.dart';
+import 'package:ecommerce/features/splash/presentation/screens/splash_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 class RouteGenerator {
   static Route<dynamic> getRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.splash:
+        return MaterialPageRoute(builder: (_) => const SplashScreen());
       case Routes.register:
         return MaterialPageRoute(builder: (_) => const RegisterScreen());
       case Routes.login:
