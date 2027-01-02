@@ -15,6 +15,7 @@ class WishlistItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return InkWell(
       onTap: () => Navigator.pushNamed(
         context,
@@ -25,8 +26,11 @@ class WishlistItem extends StatelessWidget {
         height: Sizes.s135.h,
         padding: EdgeInsetsDirectional.only(end: Sizes.s8.w),
         decoration: BoxDecoration(
+          color: ColorManager.cardBg,
           borderRadius: BorderRadius.circular(Sizes.s16.r),
-          border: Border.all(color: ColorManager.primary.withValues(alpha: .3)),
+          border: Border.all(
+            color: ColorManager.brandAccent.withValues(alpha: .3),
+          ),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,

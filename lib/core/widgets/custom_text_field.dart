@@ -94,7 +94,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
             focusNode: widget.focusNode,
             readOnly: widget.readOnly,
             style: getMediumStyle(
-              color: ColorManager.black,
+              color: widget.backgroundColor == ColorManager.white
+                  ? ColorManager.black
+                  : ColorManager.text,
             ).copyWith(fontSize: FontSize.s18),
             obscureText: hidden,
             keyboardType: widget.textInputType,

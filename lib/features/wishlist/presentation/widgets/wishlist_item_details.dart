@@ -4,8 +4,8 @@ import 'package:ecommerce/core/resources/font_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
 import 'package:ecommerce/core/resources/values_manager.dart';
 import 'package:ecommerce/features/wishlist/presentation/widgets/custom_auto_size_text.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 
 class WishlistItemDetails extends StatelessWidget {
   const WishlistItemDetails({required this.product});
@@ -14,6 +14,7 @@ class WishlistItemDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -21,7 +22,7 @@ class WishlistItemDetails extends StatelessWidget {
         CustomAutoSizeText(
           data: product['title'],
           textStyle: getSemiBoldStyle(
-            color: ColorManager.primaryDark,
+            color: ColorManager.text,
             fontSize: FontSize.s18,
           ),
         ),
@@ -39,7 +40,7 @@ class WishlistItemDetails extends StatelessWidget {
             CustomAutoSizeText(
               data: (product['color'] as Color).colorName,
               textStyle: getMediumStyle(
-                color: ColorManager.primaryDark,
+                color: ColorManager.text,
                 fontSize: FontSize.s14,
               ),
             ),
@@ -50,7 +51,7 @@ class WishlistItemDetails extends StatelessWidget {
             CustomAutoSizeText(
               data: 'EGP ${product['finalPrice']}  ',
               textStyle: getSemiBoldStyle(
-                color: ColorManager.primaryDark,
+                color: ColorManager.text,
                 fontSize: FontSize.s18,
               ).copyWith(letterSpacing: 0.17),
             ),
@@ -63,19 +64,18 @@ class WishlistItemDetails extends StatelessWidget {
                         SizedBox(height: Sizes.s10.h),
                         CustomAutoSizeText(
                           data: 'EGP ${product['salePrice']}',
-                          textStyle:
-                              getMediumStyle(
-                                color: ColorManager.appBarTitle.withValues(
-                                  alpha: .6,
-                                ),
-                              ).copyWith(
-                                letterSpacing: 0.17,
-                                decoration: TextDecoration.lineThrough,
-                                color: ColorManager.appBarTitle.withValues(
-                                  alpha: .6,
-                                ),
-                                fontSize: FontSize.s10,
-                              ),
+                          textStyle: getMediumStyle(
+                            color: ColorManager.appBarTitle.withValues(
+                              alpha: .6,
+                            ),
+                          ).copyWith(
+                            letterSpacing: 0.17,
+                            decoration: TextDecoration.lineThrough,
+                            color: ColorManager.appBarTitle.withValues(
+                              alpha: .6,
+                            ),
+                            fontSize: FontSize.s10,
+                          ),
                         ),
                       ],
                     ),

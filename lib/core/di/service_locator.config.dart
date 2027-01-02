@@ -12,6 +12,7 @@
 
 import 'package:dio/dio.dart' as _i361;
 import 'package:ecommerce/core/di/register_module.dart' as _i709;
+import 'package:ecommerce/core/theme/theme_cubit.dart' as _i451;
 import 'package:ecommerce/features/auth/data/data_sources/local/auth_local_data_source.dart'
     as _i395;
 import 'package:ecommerce/features/auth/data/data_sources/local/auth_secure_local_data_source.dart'
@@ -96,6 +97,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i573.ProductsRepositoryImp(
         remoteDataSource: gh<_i266.ProductRemoteDataSource>(),
       ),
+    );
+    gh.lazySingleton<_i451.ThemeCubit>(
+      () => _i451.ThemeCubit(gh<_i460.SharedPreferences>()),
     );
     gh.lazySingleton<_i216.AuthRepositry>(
       () => _i864.AuthRepositryImpl(

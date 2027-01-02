@@ -25,6 +25,9 @@ class ProfileTabState extends State<ProfileTab> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
+    final fgColor = ColorManager.brandAccent;
+
     return Padding(
       padding: EdgeInsets.all(Insets.s20.sp),
       child: SafeArea(
@@ -35,121 +38,126 @@ class ProfileTabState extends State<ProfileTab> {
               SvgPicture.asset(
                 SvgAssets.shoporaLogo,
                 height: Sizes.s40.h,
-                colorFilter: const ColorFilter.mode(
-                  ColorManager.primary,
-                  BlendMode.srcIn,
-                ),
+                colorFilter: ColorFilter.mode(fgColor, BlendMode.srcIn),
               ),
               SizedBox(height: Sizes.s20.h),
               Text(
                 'Welcome, Mohamed',
                 style: getSemiBoldStyle(
-                  color: ColorManager.primary,
+                  color: fgColor,
                   fontSize: FontSize.s18,
                 ),
               ),
               Text(
                 'mohamed.N@gmail.com',
                 style: getRegularStyle(
-                  color: ColorManager.primary.withValues(alpha: .5),
+                  color: fgColor.withValues(alpha: .65),
                   fontSize: FontSize.s14,
                 ),
               ),
               SizedBox(height: Sizes.s18.h),
               CustomTextField(
-                borderBackgroundColor: ColorManager.primary.withValues(
-                  alpha: .5,
-                ),
+                borderBackgroundColor: fgColor.withValues(alpha: .4),
                 readOnly: _isFullNameReadOnly,
-                backgroundColor: ColorManager.white,
+                backgroundColor: ColorManager.cardBg,
+                cursorColor: fgColor,
                 hint: 'Enter your full name',
                 label: 'Full Name',
                 controller: TextEditingController(
                   text: 'Mohamed Mohamed Nabil',
                 ),
                 labelTextStyle: getMediumStyle(
-                  color: ColorManager.primary,
+                  color: fgColor,
                   fontSize: FontSize.s18,
                 ),
                 suffixIcon: IconButton(
-                  icon: SvgPicture.asset(SvgAssets.edit),
+                  icon: SvgPicture.asset(
+                    SvgAssets.edit,
+                    colorFilter: ColorFilter.mode(fgColor, BlendMode.srcIn),
+                  ),
                   onPressed: () => setState(() => _isFullNameReadOnly = false),
                 ),
                 textInputType: TextInputType.text,
                 validation: Validator.validateFullName,
                 hintTextStyle: getRegularStyle(
-                  color: ColorManager.primary,
+                  color: fgColor,
                 ).copyWith(fontSize: 18.sp),
               ),
               SizedBox(height: Sizes.s18.h),
               CustomTextField(
-                borderBackgroundColor: ColorManager.primary.withValues(
-                  alpha: .5,
-                ),
+                borderBackgroundColor: fgColor.withValues(alpha: .4),
                 readOnly: _isEmailReadOnly,
-                backgroundColor: ColorManager.white,
+                backgroundColor: ColorManager.cardBg,
+                cursorColor: fgColor,
                 hint: 'Enter your email address',
                 label: 'E-mail address',
                 controller: TextEditingController(text: 'mohamed.N@gmail.com'),
                 labelTextStyle: getMediumStyle(
-                  color: ColorManager.primary,
+                  color: fgColor,
                   fontSize: FontSize.s18,
                 ),
                 suffixIcon: IconButton(
-                  icon: SvgPicture.asset(SvgAssets.edit),
+                  icon: SvgPicture.asset(
+                    SvgAssets.edit,
+                    colorFilter: ColorFilter.mode(fgColor, BlendMode.srcIn),
+                  ),
                   onPressed: () => setState(() => _isEmailReadOnly = false),
                 ),
                 textInputType: TextInputType.emailAddress,
                 validation: Validator.validateEmail,
                 hintTextStyle: getRegularStyle(
-                  color: ColorManager.primary,
+                  color: fgColor,
                 ).copyWith(fontSize: 18.sp),
               ),
               SizedBox(height: Sizes.s18.h),
               CustomTextField(
                 onTap: () => setState(() => _isPasswordReadOnly = false),
                 controller: TextEditingController(text: '123456789123456'),
-                borderBackgroundColor: ColorManager.primary.withValues(
-                  alpha: .5,
-                ),
+                borderBackgroundColor: fgColor.withValues(alpha: .4),
                 readOnly: _isPasswordReadOnly,
-                backgroundColor: ColorManager.white,
+                backgroundColor: ColorManager.cardBg,
+                cursorColor: fgColor,
                 hint: 'Enter your password',
                 label: 'Password',
                 isObscured: true,
                 labelTextStyle: getMediumStyle(
-                  color: ColorManager.primary,
+                  color: fgColor,
                   fontSize: FontSize.s18,
                 ),
-                suffixIcon: SvgPicture.asset(SvgAssets.edit),
+                suffixIcon: SvgPicture.asset(
+                  SvgAssets.edit,
+                  colorFilter: ColorFilter.mode(fgColor, BlendMode.srcIn),
+                ),
                 textInputType: TextInputType.text,
                 validation: Validator.validatePassword,
                 hintTextStyle: getRegularStyle(
-                  color: ColorManager.primary,
+                  color: fgColor,
                 ).copyWith(fontSize: 18.sp),
               ),
               SizedBox(height: Sizes.s18.h),
               CustomTextField(
                 controller: TextEditingController(text: '01122118855'),
-                borderBackgroundColor: ColorManager.primary.withValues(
-                  alpha: .5,
-                ),
+                borderBackgroundColor: fgColor.withValues(alpha: .4),
                 readOnly: _isPhoneReadOnly,
-                backgroundColor: ColorManager.white,
+                backgroundColor: ColorManager.cardBg,
+                cursorColor: fgColor,
                 hint: 'Enter your mobile no.',
                 label: 'Your mobile number',
                 labelTextStyle: getMediumStyle(
-                  color: ColorManager.primary,
+                  color: fgColor,
                   fontSize: FontSize.s18,
                 ),
                 suffixIcon: IconButton(
-                  icon: SvgPicture.asset(SvgAssets.edit),
+                  icon: SvgPicture.asset(
+                    SvgAssets.edit,
+                    colorFilter: ColorFilter.mode(fgColor, BlendMode.srcIn),
+                  ),
                   onPressed: () => setState(() => _isPhoneReadOnly = false),
                 ),
                 textInputType: TextInputType.phone,
                 validation: Validator.validatePhoneNumber,
                 hintTextStyle: getRegularStyle(
-                  color: ColorManager.primary,
+                  color: fgColor,
                 ).copyWith(fontSize: 18.sp),
               ),
               SizedBox(height: Sizes.s18.h),
@@ -157,25 +165,27 @@ class ProfileTabState extends State<ProfileTab> {
                 controller: TextEditingController(
                   text: '6th October, street 11.....',
                 ),
-                borderBackgroundColor: ColorManager.primary.withValues(
-                  alpha: .5,
-                ),
+                borderBackgroundColor: fgColor.withValues(alpha: .4),
                 readOnly: _isAddressReadOnly,
-                backgroundColor: ColorManager.white,
+                backgroundColor: ColorManager.cardBg,
+                cursorColor: fgColor,
                 hint: '6th October, street 11.....',
                 label: 'Your Address',
                 labelTextStyle: getMediumStyle(
-                  color: ColorManager.primary,
+                  color: fgColor,
                   fontSize: FontSize.s18,
                 ),
                 suffixIcon: IconButton(
-                  icon: SvgPicture.asset(SvgAssets.edit),
+                  icon: SvgPicture.asset(
+                    SvgAssets.edit,
+                    colorFilter: ColorFilter.mode(fgColor, BlendMode.srcIn),
+                  ),
                   onPressed: () => setState(() => _isAddressReadOnly = false),
                 ),
                 textInputType: TextInputType.streetAddress,
                 validation: Validator.validateFullName,
                 hintTextStyle: getRegularStyle(
-                  color: ColorManager.primary,
+                  color: fgColor,
                 ).copyWith(fontSize: 18.sp),
               ),
               SizedBox(height: Sizes.s50.h),
