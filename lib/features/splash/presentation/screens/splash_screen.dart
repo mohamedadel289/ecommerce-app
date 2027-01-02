@@ -29,8 +29,11 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Scaffold(
-      backgroundColor: ColorManager.primary,
+      backgroundColor: ColorManager.isDark
+          ? ColorManager.darkBackground
+          : ColorManager.offWhite,
       body: Center(
         child: TweenAnimationBuilder<double>(
           tween: Tween(begin: 0.0, end: 1.0),
@@ -43,12 +46,21 @@ class _SplashScreenState extends State<SplashScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SvgPicture.asset(SvgAssets.shoporaLogo, height: 62.h),
+              SvgPicture.asset(
+                SvgAssets.shoporaLogo,
+                height: 62.h,
+                colorFilter: ColorFilter.mode(
+                  ColorManager.brandAccent,
+                  BlendMode.srcIn,
+                ),
+              ),
               SizedBox(height: 14.h),
               Text(
                 'PURE BEAUTY & NATURALLY',
                 style: getMediumStyle(
-                  color: ColorManager.goldAccent,
+                  color: ColorManager.isDark
+                      ? ColorManager.goldAccent
+                      : ColorManager.primary,
                   fontSize: 12.sp,
                 ).copyWith(letterSpacing: 3),
               ),
