@@ -11,8 +11,10 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Scaffold(
       appBar: AppBar(
+        iconTheme: IconThemeData(color: ColorManager.brandAccent),
         title: Text(
           'Cart',
           style: getMediumStyle(fontSize: 20, color: ColorManager.text),

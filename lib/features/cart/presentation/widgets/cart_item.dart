@@ -14,6 +14,7 @@ class CartItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final bool isPortrait =
         MediaQuery.of(context).orientation == Orientation.portrait;
     final width = MediaQuery.sizeOf(context).width;
@@ -24,9 +25,10 @@ class CartItem extends StatelessWidget {
       child: Container(
         height: isPortrait ? height * 0.14 : width * 0.23,
         decoration: BoxDecoration(
+          color: ColorManager.cardBg,
           borderRadius: BorderRadius.circular(15.r),
           border: Border.all(
-            color: ColorManager.primary.withValues(alpha: 0.3),
+            color: ColorManager.brandAccent.withValues(alpha: 0.3),
           ),
         ),
         child: Row(
