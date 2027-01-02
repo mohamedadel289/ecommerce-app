@@ -32,8 +32,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
+    final isDark = ColorManager.isDark;
+    final labelStyle = getMediumStyle(
+      color: ColorManager.text,
+    ).copyWith(fontSize: FontSize.s18);
+
     return Scaffold(
-      backgroundColor: ColorManager.primary,
+      backgroundColor: ColorManager.scaffoldBg,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(Insets.s20.sp),
@@ -48,11 +54,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     child: SvgPicture.asset(
                       SvgAssets.shoporaLogo,
                       height: 64.h,
+                      colorFilter: ColorFilter.mode(
+                        ColorManager.brandAccent,
+                        BlendMode.srcIn,
+                      ),
                     ),
                   ),
                   SizedBox(height: Sizes.s40.h),
                   CustomTextField(
-                    backgroundColor: ColorManager.white,
+                    backgroundColor: ColorManager.cardBg,
+                    borderBackgroundColor: ColorManager.softBorder,
+                    cursorColor: ColorManager.brandAccent,
+                    labelTextStyle: labelStyle,
                     hint: 'enter your full name',
                     label: 'Full Name',
                     textInputType: TextInputType.name,
@@ -62,7 +75,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   SizedBox(height: Sizes.s18.h),
                   CustomTextField(
                     hint: 'enter your mobile no.',
-                    backgroundColor: ColorManager.white,
+                    backgroundColor: ColorManager.cardBg,
+                    borderBackgroundColor: ColorManager.softBorder,
+                    cursorColor: ColorManager.brandAccent,
+                    labelTextStyle: labelStyle,
                     label: 'Mobile Number',
                     validation: Validator.validatePhoneNumber,
                     textInputType: TextInputType.phone,
@@ -71,7 +87,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   SizedBox(height: Sizes.s18.h),
                   CustomTextField(
                     hint: 'enter your email address',
-                    backgroundColor: ColorManager.white,
+                    backgroundColor: ColorManager.cardBg,
+                    borderBackgroundColor: ColorManager.softBorder,
+                    cursorColor: ColorManager.brandAccent,
+                    labelTextStyle: labelStyle,
                     label: 'E-mail address',
                     validation: Validator.validateEmail,
                     textInputType: TextInputType.emailAddress,
@@ -80,8 +99,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   SizedBox(height: Sizes.s18.h),
                   CustomTextField(
                     hint: 'enter your password',
-                    backgroundColor: ColorManager.white,
-                    label: 'password',
+                    backgroundColor: ColorManager.cardBg,
+                    borderBackgroundColor: ColorManager.softBorder,
+                    cursorColor: ColorManager.brandAccent,
+                    labelTextStyle: labelStyle,
+                    label: 'Password',
                     validation: Validator.validatePassword,
                     isObscured: true,
                     textInputType: TextInputType.text,
@@ -108,10 +130,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         },
                         child: CustomElevatedButton(
                           label: 'Register',
-                          backgroundColor: ColorManager.white,
+                          backgroundColor: isDark
+                              ? ColorManager.white
+                              : ColorManager.primary,
                           isStadiumBorder: false,
                           textStyle: getBoldStyle(
-                            color: ColorManager.primary,
+                            color: isDark
+                                ? ColorManager.primary
+                                : ColorManager.white,
                             fontSize: FontSize.s20,
                           ),
                           onTap: () {
@@ -137,7 +163,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       Text(
                         'Already have an account?',
                         style: getSemiBoldStyle(
-                          color: ColorManager.white,
+                          color: ColorManager.text.withValues(alpha: 0.75),
                         ).copyWith(fontSize: FontSize.s16),
                       ),
                       SizedBox(width: Sizes.s8.w),
@@ -148,7 +174,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         child: Text(
                           'Login',
                           style: getSemiBoldStyle(
-                            color: ColorManager.white,
+                            color: ColorManager.brandAccent,
                           ).copyWith(fontSize: FontSize.s16),
                         ),
                       ),

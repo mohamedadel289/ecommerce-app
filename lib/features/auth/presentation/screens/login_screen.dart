@@ -30,10 +30,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
+    final isDark = ColorManager.isDark;
     return Scaffold(
-      backgroundColor: ColorManager.isDark
-          ? ColorManager.darkBackground
-          : ColorManager.primary,
+      backgroundColor: ColorManager.scaffoldBg,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(Insets.s20.sp),
@@ -48,24 +48,33 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: SvgPicture.asset(
                       SvgAssets.shoporaLogo,
                       height: 64.h,
+                      colorFilter: ColorFilter.mode(
+                        ColorManager.brandAccent,
+                        BlendMode.srcIn,
+                      ),
                     ),
                   ),
                   SizedBox(height: Sizes.s40.h),
                   Text(
                     'Welcome Back To Avena',
                     style: getBoldStyle(
-                      color: ColorManager.white,
+                      color: ColorManager.brandAccent,
                     ).copyWith(fontSize: FontSize.s24),
                   ),
                   Text(
                     'Please sign in with your mail',
                     style: getLightStyle(
-                      color: ColorManager.white,
+                      color: ColorManager.text.withValues(alpha: 0.7),
                     ).copyWith(fontSize: FontSize.s16),
                   ),
                   SizedBox(height: Sizes.s50.h),
                   CustomTextField(
-                    backgroundColor: ColorManager.white,
+                    backgroundColor: ColorManager.cardBg,
+                    borderBackgroundColor: ColorManager.softBorder,
+                    cursorColor: ColorManager.brandAccent,
+                    labelTextStyle: getMediumStyle(
+                      color: ColorManager.text,
+                    ).copyWith(fontSize: FontSize.s18),
                     hint: 'enter your email',
                     label: 'Email',
                     textInputType: TextInputType.emailAddress,
@@ -75,7 +84,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   SizedBox(height: Sizes.s28.h),
                   CustomTextField(
                     hint: 'enter your password',
-                    backgroundColor: ColorManager.white,
+                    backgroundColor: ColorManager.cardBg,
+                    borderBackgroundColor: ColorManager.softBorder,
+                    cursorColor: ColorManager.brandAccent,
+                    labelTextStyle: getMediumStyle(
+                      color: ColorManager.text,
+                    ).copyWith(fontSize: FontSize.s18),
                     label: 'Password',
                     validation: Validator.validatePassword,
                     isObscured: true,
@@ -91,7 +105,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Text(
                           'Forget password?',
                           style: getMediumStyle(
-                            color: ColorManager.white,
+                            color: ColorManager.brandAccent,
                           ).copyWith(fontSize: FontSize.s18),
                         ),
                       ),
@@ -116,10 +130,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                         child: CustomElevatedButton(
                           label: 'Login',
-                          backgroundColor: ColorManager.white,
+                          backgroundColor: isDark
+                              ? ColorManager.white
+                              : ColorManager.primary,
                           isStadiumBorder: false,
                           textStyle: getBoldStyle(
-                            color: ColorManager.primary,
+                            color: isDark
+                                ? ColorManager.primary
+                                : ColorManager.white,
                             fontSize: FontSize.s18,
                           ),
                           onTap: () {
@@ -143,9 +161,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       Text(
                         'Don’t have an account?',
                         style: getSemiBoldStyle(
-                          color: ColorManager.isDark
-                              ? ColorManager.white
-                              : ColorManager.black,
+                          color: ColorManager.text.withValues(alpha: 0.75),
                         ).copyWith(fontSize: FontSize.s16),
                       ),
                       SizedBox(width: Sizes.s8.w),
@@ -156,7 +172,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Text(
                           'Create Account',
                           style: getSemiBoldStyle(
-                            color: ColorManager.white,
+                            color: ColorManager.brandAccent,
                           ).copyWith(fontSize: FontSize.s16),
                         ),
                       ),
