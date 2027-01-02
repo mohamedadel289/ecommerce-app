@@ -15,6 +15,7 @@ class CustomSectionBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: Insets.s16.w),
       child: Row(

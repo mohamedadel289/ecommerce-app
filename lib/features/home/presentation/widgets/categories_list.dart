@@ -17,23 +17,16 @@ class CategoriesList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
+    final borderColor = ColorManager.brandAccent.withValues(alpha: 0.3);
     return Expanded(
       child: Container(
         decoration: BoxDecoration(
           color: ColorManager.containerGray,
           border: BorderDirectional(
-            top: BorderSide(
-              width: Sizes.s2,
-              color: ColorManager.primary.withValues(alpha: 0.3),
-            ),
-            start: BorderSide(
-              width: Sizes.s2,
-              color: ColorManager.primary.withValues(alpha: 0.3),
-            ),
-            bottom: BorderSide(
-              width: Sizes.s2,
-              color: ColorManager.primary.withValues(alpha: 0.3),
-            ),
+            top: BorderSide(width: Sizes.s2, color: borderColor),
+            start: BorderSide(width: Sizes.s2, color: borderColor),
+            bottom: BorderSide(width: Sizes.s2, color: borderColor),
           ),
           borderRadius: BorderRadiusDirectional.only(
             topStart: Radius.circular(Sizes.s12.r),
