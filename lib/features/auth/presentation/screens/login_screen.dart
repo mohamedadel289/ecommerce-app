@@ -31,7 +31,9 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorManager.primary,
+      backgroundColor: ColorManager.isDark
+          ? ColorManager.darkBackground
+          : ColorManager.primary,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(Insets.s20.sp),
@@ -50,7 +52,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   SizedBox(height: Sizes.s40.h),
                   Text(
-                    'Welcome Back To Shopora',
+                    'Welcome Back To Avena',
                     style: getBoldStyle(
                       color: ColorManager.white,
                     ).copyWith(fontSize: FontSize.s24),
@@ -141,7 +143,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       Text(
                         'Don’t have an account?',
                         style: getSemiBoldStyle(
-                          color: ColorManager.white,
+                          color: ColorManager.isDark
+                              ? ColorManager.white
+                              : ColorManager.black,
                         ).copyWith(fontSize: FontSize.s16),
                       ),
                       SizedBox(width: Sizes.s8.w),
