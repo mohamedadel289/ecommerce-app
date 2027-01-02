@@ -22,7 +22,7 @@ class HomeTab extends StatefulWidget {
 
 class _HomeTabState extends State<HomeTab> {
   int _currentIndex = 0;
-  late Timer _timer;
+  Timer? _timer;
   final List<String> _announcementsImagesPaths = [
     ImageAssets.carouselSlider1,
     ImageAssets.carouselSlider2,
@@ -32,6 +32,7 @@ class _HomeTabState extends State<HomeTab> {
   @override
   void initState() {
     super.initState();
+
     _startImageSwitching();
   }
 
@@ -45,39 +46,43 @@ class _HomeTabState extends State<HomeTab> {
             currentIndex: _currentIndex,
             timer: _timer,
           ),
-          Column(
-            children: [
-              CustomSectionBar(
-                sectionName: 'Categories',
-                onViewAllClicked: widget.onViewAllCategoriesClicked ?? () {},
-              ),
-              SizedBox(
-                height: 300.h,
-                child: BlocBuilder<HomeCubit, Homestate>(
-                  builder: (context, state) {
-                    if (state is HomeLoading) {
-                      return const Center(child: LoadingIndicatorp());
-                    } else if (state is GetCategoriesFailure) {
-                      return const Center(child: ErrorIndicator());
-                    } else if (state is GetCategoriesSuccess) {
-                      return GridView.builder(
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                            ),
-                        itemBuilder: (_, index) =>
-                            CategoryItem(category: state.categories[index]),
-                        itemCount: state.categories.length,
-                        scrollDirection: Axis.horizontal,
-                      );
-                    } else {
-                      return const SizedBox();
-                    }
-                  },
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              children: [
+                CustomSectionBar(
+                  sectionName: 'Categories',
+                  onViewAllClicked: widget.onViewAllCategoriesClicked ?? () {},
                 ),
-              ),
-              SizedBox(height: 12.h),
-            ],
+                SizedBox(height: 18.h),
+                SizedBox(
+                  height: 300.h,
+                  child: BlocBuilder<HomeCubit, Homestate>(
+                    builder: (context, state) {
+                      if (state is HomeLoading) {
+                        return const Center(child: LoadingIndicatorp());
+                      } else if (state is GetCategoriesFailure) {
+                        return const Center(child: ErrorIndicator());
+                      } else if (state is GetCategoriesSuccess) {
+                        return GridView.builder(
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                              ),
+                          itemBuilder: (_, index) =>
+                              CategoryItem(category: state.categories[index]),
+                          itemCount: state.categories.length,
+                          scrollDirection: Axis.horizontal,
+                        );
+                      } else {
+                        return const SizedBox();
+                      }
+                    },
+                  ),
+                ),
+                SizedBox(height: 12.h),
+              ],
+            ),
           ),
         ],
       ),
@@ -85,6 +90,7 @@ class _HomeTabState extends State<HomeTab> {
   }
 
   void _startImageSwitching() {
+    if (_announcementsImagesPaths.length <= 1) return;
     _timer = Timer.periodic(const Duration(milliseconds: 2500), (Timer timer) {
       setState(
         () => _currentIndex =
@@ -95,7 +101,7 @@ class _HomeTabState extends State<HomeTab> {
 
   @override
   void dispose() {
-    _timer.cancel();
+    _timer?.cancel();
     super.dispose();
   }
 }

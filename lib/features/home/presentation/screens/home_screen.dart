@@ -1,6 +1,7 @@
 import 'package:ecommerce/core/di/service_locator.dart';
 import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/color_manager.dart';
+import 'package:ecommerce/core/theme/theme_cubit.dart';
 import 'package:ecommerce/core/widgets/home_screen_app_bar.dart';
 import 'package:ecommerce/features/home/presentation/cubit/home_cubit.dart';
 import 'package:ecommerce/features/home/presentation/widgets/categories_tab.dart';
@@ -28,6 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<ThemeCubit>();
     return BlocProvider(
       create: (context) => serviceLocator.get<HomeCubit>()..getCategories(),
       child: Scaffold(

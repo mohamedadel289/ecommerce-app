@@ -18,6 +18,7 @@ class SubCategoriesList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Expanded(
       flex: 2,
       child: CustomScrollView(
@@ -26,7 +27,7 @@ class SubCategoriesList extends StatelessWidget {
             child: Text(
               selectedCategory.name,
               style: getBoldStyle(
-                color: ColorManager.primary,
+                color: ColorManager.brandAccent,
                 fontSize: FontSize.s14,
               ),
             ),

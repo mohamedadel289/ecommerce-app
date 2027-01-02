@@ -20,10 +20,11 @@ class CategoryTextItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return InkWell(
       onTap: () => onItemClick(index),
       child: Container(
-        color: isSelected ? ColorManager.white : Colors.transparent,
+        color: isSelected ? ColorManager.cardBg : Colors.transparent,
         padding: EdgeInsets.all(Insets.s8.sp),
         child: Row(
           children: [
@@ -33,7 +34,7 @@ class CategoryTextItem extends StatelessWidget {
                 width: Sizes.s8.w,
                 height: Sizes.s60.h,
                 decoration: BoxDecoration(
-                  color: ColorManager.primary,
+                  color: ColorManager.brandAccent,
                   borderRadius: BorderRadius.circular(Sizes.s100.r),
                 ),
               ),
@@ -48,7 +49,7 @@ class CategoryTextItem extends StatelessWidget {
                   title,
                   textAlign: TextAlign.start,
                   style: getMediumStyle(
-                    color: ColorManager.primary,
+                    color: ColorManager.brandAccent,
                     fontSize: FontSize.s14,
                   ),
                 ),

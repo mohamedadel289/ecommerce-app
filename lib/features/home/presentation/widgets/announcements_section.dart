@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 class AnnouncementsSection extends StatelessWidget {
   final List<String> imagesPaths;
   final int currentIndex;
-  final Timer timer;
+  final Timer? timer;
 
   const AnnouncementsSection({
     required this.imagesPaths,

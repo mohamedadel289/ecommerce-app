@@ -16,6 +16,7 @@ class SubCategoryItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final image = category.image ?? ImageAssets.subcategoryCardImage;
     return InkWell(
       onTap: () => Navigator.of(
@@ -31,7 +32,7 @@ class SubCategoryItem extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(Sizes.s12.r),
                 border: Border.all(
-                  color: ColorManager.primary,
+                  color: ColorManager.brandAccent.withValues(alpha: 0.4),
                   width: Sizes.s2,
                 ),
               ),
@@ -59,7 +60,7 @@ class SubCategoryItem extends StatelessWidget {
               wrapWords: false,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
-              style: getRegularStyle(color: ColorManager.primary),
+              style: getRegularStyle(color: ColorManager.brandAccent),
             ),
           ),
         ],
