@@ -11,6 +11,7 @@ class ProductLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -18,14 +19,14 @@ class ProductLabel extends StatelessWidget {
           child: Text(
             name,
             style: getMediumStyle(
-              color: ColorManager.primary,
+              color: ColorManager.brandAccent,
             ).copyWith(fontSize: 18.sp),
           ),
         ),
         Text(
           price,
           style: getMediumStyle(
-            color: ColorManager.primary,
+            color: ColorManager.brandAccent,
           ).copyWith(fontSize: 18.sp),
         ),
       ],

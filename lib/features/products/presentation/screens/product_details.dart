@@ -25,11 +25,14 @@ class _ProductDetailsState extends State<ProductDetails> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
+    final fgColor = ColorManager.brandAccent;
     final product = ModalRoute.of(context)?.settings.arguments as Product?;
     final totalPrice = (product?.price ?? 0) * _quantity;
 
     return Scaffold(
       appBar: AppBar(
+        iconTheme: IconThemeData(color: fgColor),
         centerTitle: true,
         title: Text(
           'Product Details',
@@ -40,16 +43,16 @@ class _ProductDetailsState extends State<ProductDetails> {
         actions: [
           IconButton(
             onPressed: () {},
-            icon: const ImageIcon(
-              AssetImage(IconsAssets.search),
-              color: ColorManager.primary,
+            icon: ImageIcon(
+              const AssetImage(IconsAssets.search),
+              color: fgColor,
             ),
           ),
           IconButton(
             onPressed: () => Navigator.of(context).pushNamed(Routes.cart),
-            icon: const Icon(
+            icon: Icon(
               Icons.shopping_cart_outlined,
-              color: ColorManager.primary,
+              color: fgColor,
             ),
           ),
         ],
@@ -110,7 +113,7 @@ class _ProductDetailsState extends State<ProductDetails> {
                       Text(
                         'Total price',
                         style: getMediumStyle(
-                          color: ColorManager.primary.withValues(alpha: .6),
+                          color: fgColor.withValues(alpha: .7),
                         ).copyWith(fontSize: 18.sp),
                       ),
                       SizedBox(height: 12.h),

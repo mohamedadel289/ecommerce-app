@@ -16,9 +16,10 @@ class ProductImage extends StatelessWidget {
       imageBuilder: (_, image) => Container(
         width: double.infinity,
         padding: const EdgeInsets.all(16),
-        height: 300.h,
+        height: 380.h,
         decoration: BoxDecoration(
-          image: DecorationImage(image: image, fit: BoxFit.cover),
+          color: const Color(0xFFF3EAE2),
+          image: DecorationImage(image: image, fit: BoxFit.contain),
           borderRadius: BorderRadius.circular(15.r),
         ),
         alignment: AlignmentDirectional.topEnd,

@@ -13,6 +13,7 @@ class ProductItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final Size screenSize = MediaQuery.sizeOf(context);
 
     return InkWell(
@@ -23,9 +24,10 @@ class ProductItem extends StatelessWidget {
         width: screenSize.width * 0.4,
         height: screenSize.height * 0.3,
         decoration: BoxDecoration(
+          color: ColorManager.cardBg,
           border: Border.all(
-            color: ColorManager.primary.withValues(alpha: 0.3),
-            width: 2,
+            color: ColorManager.brandAccent.withValues(alpha: 0.25),
+            width: 1.5,
           ),
           borderRadius: BorderRadius.circular(16.r),
         ),
@@ -37,25 +39,35 @@ class ProductItem extends StatelessWidget {
               child: Stack(
                 alignment: AlignmentDirectional.center,
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(14.r),
+                  Container(
+                    width: double.infinity,
+                    height: double.infinity,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF3EAE2),
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(14.r),
+                      ),
                     ),
-                    child: product.images.isNotEmpty
-                        ? CachedNetworkImage(
-                            imageUrl: product.images.first,
-                            width: screenSize.width,
-                            height: double.infinity,
-                            fit: BoxFit.cover,
-                            errorWidget: (context, url, error) => const Icon(
-                              Icons.image_not_supported_outlined,
-                              color: ColorManager.primary,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(14.r),
+                      ),
+                      child: product.images.isNotEmpty
+                          ? CachedNetworkImage(
+                              imageUrl: product.images.first,
+                              width: screenSize.width,
+                              height: double.infinity,
+                              fit: BoxFit.contain,
+                              errorWidget: (context, url, error) => Icon(
+                                Icons.image_not_supported_outlined,
+                                color: ColorManager.brandAccent,
+                              ),
+                            )
+                          : Icon(
+                              Icons.image_outlined,
+                              color: ColorManager.brandAccent,
                             ),
-                          )
-                        : const Icon(
-                            Icons.image_outlined,
-                            color: ColorManager.primary,
-                          ),
+                    ),
                   ),
                   PositionedDirectional(
                     top: screenSize.height * 0.01,
@@ -82,15 +94,13 @@ class ProductItem extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: screenSize.height * 0.002),
-                    Flexible(
-                      child: Text(
-                        product.description,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: getRegularStyle(
-                          color: ColorManager.text,
-                          fontSize: 13.sp,
-                        ),
+                    Text(
+                      product.description,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: getRegularStyle(
+                        color: ColorManager.text.withValues(alpha: 0.75),
+                        fontSize: 13.sp,
                       ),
                     ),
                     const Spacer(),
@@ -101,7 +111,7 @@ class ProductItem extends StatelessWidget {
                             '${product.currencyCode} ${product.price.toStringAsFixed(0)}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: getRegularStyle(
+                            style: getMediumStyle(
                               color: ColorManager.text,
                               fontSize: 14.sp,
                             ),

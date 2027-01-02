@@ -12,13 +12,14 @@ class ProductRating extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Row(
       children: [
         Container(
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             border: Border.all(
-              color: ColorManager.primary.withValues(alpha: 0.3),
+              color: ColorManager.brandAccent.withValues(alpha: 0.35),
               width: 1,
             ),
             borderRadius: BorderRadius.circular(20.r),
@@ -28,7 +29,7 @@ class ProductRating extends StatelessWidget {
             '$buyers Sold',
             overflow: TextOverflow.ellipsis,
             style: getMediumStyle(
-              color: ColorManager.primary,
+              color: ColorManager.brandAccent,
             ).copyWith(fontSize: 18.sp),
           ),
         ),

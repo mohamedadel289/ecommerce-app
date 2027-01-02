@@ -11,6 +11,7 @@ class ProductDescription extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -24,13 +25,13 @@ class ProductDescription extends StatelessWidget {
         ReadMoreText(
           description,
           style: getMediumStyle(
-            color: ColorManager.appBarTitle.withValues(alpha: .6),
-          ).copyWith(fontSize: 18.sp),
+            color: ColorManager.appBarTitle.withValues(alpha: .75),
+          ).copyWith(fontSize: 16.sp),
           trimExpandedText: ' Read Less',
           trimCollapsedText: ' Read More',
           trimLines: 3,
           trimMode: TrimMode.Line,
-          colorClickableText: ColorManager.appBarTitle,
+          colorClickableText: ColorManager.brandAccent,
         ),
         SizedBox(height: 16.h),
       ],

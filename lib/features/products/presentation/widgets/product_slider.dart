@@ -20,6 +20,9 @@ class _ProductSliderState extends State<ProductSlider> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.items.length == 1) {
+      return SizedBox(height: 380.h, child: widget.items.first);
+    }
     return Stack(
       alignment: Alignment.bottomCenter,
       children: [
@@ -27,7 +30,7 @@ class _ProductSliderState extends State<ProductSlider> {
           controller: _controller,
           items: widget.items,
           options: CarouselOptions(
-            aspectRatio: 199.w / 150.h,
+            height: 380.h,
             initialPage: widget.initialIndex,
             enlargeCenterPage: true,
             viewportFraction: 1,
